@@ -27,7 +27,7 @@ export const navData = [
 	},
 	{
 		label: "Diagnose your student",
-		path: "https://student-academic-diagnostic-tool.vercel.app/",
+		path: "https://edstaq-mini-assessment.vercel.app/?utm_source=website&utm_campaign=menu&utm_content=header",
 		sub: [],
 	},
 ];
