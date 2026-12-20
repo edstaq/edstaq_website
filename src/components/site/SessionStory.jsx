@@ -71,13 +71,13 @@ const src = (who, i) => `/characters/${who}-${names[i]}.webp`;
 // The pictures stay on the page, so changing step only swaps which one shows. `ready` steps have arrived.
 function Figure({ who, side, step, ready, sizes }) {
 	return names.map((name, i) => (i <= ready || i === step) && (
-		<Image key={name} src={src(who, i)} alt={i === step ? `Illustration: ${alt[i][side]}` : ""} fill unoptimized sizes={sizes} loading="eager" fetchPriority={i === 0 ? "high" : "low"} decoding="sync" className={`object-contain object-bottom mix-blend-multiply ${i === step ? "" : "opacity-0"}`} />
+		<Image key={name} src={src(who, i)} alt={i === step ? `Illustration: ${alt[i][side]}` : ""} fill unoptimized sizes={sizes} loading="eager" fetchPriority={i === 0 ? "high" : "low"} decoding="sync" className={`object-contain object-bottom mix-blend-multiply origin-bottom transition-[opacity,translate,scale] ease-out motion-reduce:transition-none ${i === step ? "opacity-100 translate-x-0 scale-100 delay-150 duration-500" : `opacity-0 scale-95 duration-200 ${side ? "translate-x-8" : "-translate-x-8"}`}`} />
 	));
 }
 
 function Scene({ step, hold, ready }) {
 	return (
-		<div className={`screen grid h-full w-full grid-cols-[46fr_54fr] grid-rows-[minmax(0,1fr)_auto] gap-y-3 rounded-[32px] border border-[#dfe4f5] bg-mist p-3 shadow-[0_24px_50px_rgba(5,15,113,.12)] md:grid-cols-[1fr_minmax(250px,320px)_1fr] md:grid-rows-1 md:items-center md:gap-x-2 md:border-0 md:bg-transparent md:p-0 md:shadow-none ${hold ? "hold" : ""}`}>
+		<div className={`screen overflow-x-clip grid h-full w-full grid-cols-[46fr_54fr] grid-rows-[minmax(0,1fr)_auto] gap-y-3 rounded-[32px] border border-[#dfe4f5] bg-mist p-3 shadow-[0_24px_50px_rgba(5,15,113,.12)] md:grid-cols-[1fr_minmax(250px,320px)_1fr] md:grid-rows-1 md:items-center md:gap-x-2 md:border-0 md:bg-transparent md:p-0 md:shadow-none ${hold ? "hold" : ""}`}>
 			<div className="relative h-[84%] min-h-0 self-end md:order-1">
 				<Figure who="student" side={0} step={step} ready={ready} sizes="(min-width: 768px) 30vw, 46vw" />
 			</div>
@@ -147,11 +147,11 @@ export default function SessionStory() {
 						<p className="kicker">How it works</p>
 						<h2 className="mt-1 text-2xl font-extrabold md:text-4xl">One class, from recall to revision</h2>
 					</div>
-					<div className="stage flex h-[min(500px,calc(100svh-384px))] md:h-[min(430px,calc(100svh-370px))] items-center justify-center">
+					<div className="stage max-lg:order-2 flex h-[min(500px,calc(100svh-384px))] md:h-[min(430px,calc(100svh-370px))] items-center justify-center">
 						<Scene step={active} hold={hold} ready={ready} />
 					</div>
-					<p className="text-center text-xs text-[#66709a]">Sample class, for illustration</p>
-					<ol className="lg:grid lg:grid-cols-4 lg:gap-4">
+					<p className="max-lg:order-3 text-center text-xs text-[#66709a]">Sample class, for illustration</p>
+					<ol className="max-lg:order-1 lg:grid lg:grid-cols-4 lg:gap-4">
 						{steps.map((x, i) => (
 							<li key={x.title} className={active === i ? "" : "hidden lg:block"}>
 								<article className={`card h-full w-full !p-4 transition duration-500 ${active === i ? "scale-100" : "scale-95 opacity-45"}`}>
