@@ -66,21 +66,23 @@ function Talk({ step }) {
 	);
 }
 
-// All four poses are on the page from the start, so changing step only swaps which one shows.
-function Figure({ who, side, step, sizes }) {
-	return names.map((name, i) => (
-		<Image key={name} src={`/characters/${who}-${name}.webp`} alt={i === step ? `Illustration: ${alt[i][side]}` : ""} fill sizes={sizes} loading="eager" fetchPriority="low" decoding="sync" className={`object-contain object-bottom mix-blend-multiply ${i === step ? "" : "opacity-0"}`} />
+const src = (who, i) => `/characters/${who}-${names[i]}.webp`;
+
+// The pictures stay on the page, so changing step only swaps which one shows. `ready` steps have arrived.
+function Figure({ who, side, step, ready, sizes }) {
+	return names.map((name, i) => (i <= ready || i === step) && (
+		<Image key={name} src={src(who, i)} alt={i === step ? `Illustration: ${alt[i][side]}` : ""} fill unoptimized sizes={sizes} loading="eager" fetchPriority={i === 0 ? "high" : "low"} decoding="sync" className={`object-contain object-bottom mix-blend-multiply ${i === step ? "" : "opacity-0"}`} />
 	));
 }
 
-function Scene({ step, hold }) {
+function Scene({ step, hold, ready }) {
 	return (
 		<div className={`screen grid h-full w-full grid-cols-[46fr_54fr] grid-rows-[minmax(0,1fr)_auto] gap-y-3 rounded-[32px] border border-[#dfe4f5] bg-mist p-3 shadow-[0_24px_50px_rgba(5,15,113,.12)] md:grid-cols-[1fr_minmax(250px,320px)_1fr] md:grid-rows-1 md:items-center md:gap-x-2 md:border-0 md:bg-transparent md:p-0 md:shadow-none ${hold ? "hold" : ""}`}>
 			<div className="relative h-[84%] min-h-0 self-end md:order-1">
-				<Figure who="student" side={0} step={step} sizes="(min-width: 768px) 30vw, 46vw" />
+				<Figure who="student" side={0} step={step} ready={ready} sizes="(min-width: 768px) 30vw, 46vw" />
 			</div>
 			<div className="relative h-full min-h-0 md:order-3">
-				<Figure who="teacher" side={1} step={step} sizes="(min-width: 768px) 30vw, 54vw" />
+				<Figure who="teacher" side={1} step={step} ready={ready} sizes="(min-width: 768px) 30vw, 54vw" />
 			</div>
 			{/* keyed, so the chat plays again at every step while the pictures stay loaded */}
 			<div key={step} className="col-span-2 flex flex-col gap-2 rounded-3xl bg-white p-3 text-sm md:order-2 md:col-span-1 md:bg-transparent md:p-0 md:text-base">
@@ -95,6 +97,24 @@ export default function SessionStory() {
 	const [active, setActive] = useState(0);
 	const [hold, setHold] = useState(false);
 	const [done, setDone] = useState(0); // how far through the section, 0 to 1
+	const [ready, setReady] = useState(0);
+	// Fetch the pictures as the page opens, one step at a time: Recall first, then Learn, Recap, Revise.
+	useEffect(() => {
+		let gone = false;
+		(async () => {
+			for (let i = 0; i < names.length && !gone; i++) {
+				await Promise.all(["student", "teacher"].map((who) => {
+					const picture = new window.Image();
+					picture.src = src(who, i);
+					return picture.decode().catch(() => {});
+				}));
+				if (!gone) setReady(i + 1);
+			}
+		})();
+		return () => {
+			gone = true;
+		};
+	}, []);
 	useEffect(() => {
 		const scroll = () => {
 			const box = ref.current.getBoundingClientRect();
@@ -128,7 +148,7 @@ export default function SessionStory() {
 						<h2 className="mt-1 text-2xl font-extrabold md:text-4xl">One class, from recall to revision</h2>
 					</div>
 					<div className="stage flex h-[min(500px,calc(100svh-384px))] md:h-[min(430px,calc(100svh-370px))] items-center justify-center">
-						<Scene step={active} hold={hold} />
+						<Scene step={active} hold={hold} ready={ready} />
 					</div>
 					<p className="text-center text-xs text-[#66709a]">Sample class, for illustration</p>
 					<ol className="lg:grid lg:grid-cols-4 lg:gap-4">
