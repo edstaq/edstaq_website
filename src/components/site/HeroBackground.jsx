@@ -8,16 +8,21 @@ export default function HeroBackground() {
 		const canvas = ref.current;
 		const ctx = canvas.getContext("2d");
 		const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-		let w, h, dots, frame, visible = true;
+		let w, h, dots, frame, visible = true, last = 0;
 		const mouse = { x: -999, y: -999 };
 
 		const resize = () => {
+			const width = canvas.clientWidth;
+			const height = canvas.clientHeight;
+			if (width === w && height === h) return;
+			const fresh = width !== w;
+			w = width;
+			h = height;
 			const ratio = Math.min(window.devicePixelRatio || 1, 2);
-			w = canvas.clientWidth;
-			h = canvas.clientHeight;
 			canvas.width = w * ratio;
 			canvas.height = h * ratio;
 			ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+			if (!fresh) return;
 			dots = Array.from({ length: Math.min(90, Math.floor(w / 15)) }, () => ({
 				x: Math.random() * w,
 				y: Math.random() * h,
@@ -29,10 +34,14 @@ export default function HeroBackground() {
 		};
 
 		const draw = () => {
+			// Move by time passed, not per frame: phones draw faster while a finger is scrolling.
+			const now = performance.now();
+			const step = last ? Math.min((now - last) / (1000 / 60), 3) : 0;
+			last = now;
 			ctx.clearRect(0, 0, w, h);
 			dots.forEach((d, i) => {
-				d.x = (d.x + d.vx + w) % w;
-				d.y = (d.y + d.vy + h) % h;
+				d.x = (d.x + d.vx * step + w) % w;
+				d.y = (d.y + d.vy * step + h) % h;
 				for (let j = i + 1; j < dots.length; j++) {
 					const e = dots[j];
 					const dist = Math.hypot(d.x - e.x, d.y - e.y);
@@ -60,6 +69,7 @@ export default function HeroBackground() {
 		};
 
 		const move = (e) => {
+			if (e.pointerType !== "mouse") return; // a scrolling finger must not pull the dots
 			const box = canvas.getBoundingClientRect();
 			mouse.x = e.clientX - box.left;
 			mouse.y = e.clientY - box.top;
@@ -67,6 +77,7 @@ export default function HeroBackground() {
 		const io = new IntersectionObserver(([entry]) => {
 			visible = entry.isIntersecting;
 			cancelAnimationFrame(frame);
+			last = 0;
 			if (visible) draw();
 		});
 		const onResize = () => {
