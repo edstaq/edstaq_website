@@ -1,0 +1,22 @@
+# EDSTAQ
+> Live 1:1 online tuition for classes 1 to 12 (State, CBSE, ICSE), in Malayalam or English. Based in Angadipuram, Perinthalmanna, Kerala.
+
+- One teacher and one student; flexible timing; teacher change available.
+- Free demo class: https://www.edstaq.com/#book
+- 147 method: revision reminders 1, 4 and 7 days after each session.
+- Classes 1 to 12; subjects include Maths, Science, English, Malayalam, Hindi, Social, Arabic and IT, depending on class, syllabus and teacher availability.
+- Mainly serves Malappuram, Palakkad, Thrissur and Kozhikode, and the rest of Kerala.
+- Free Mini Assessment (online): https://edstaq-mini-assessment.vercel.app/
+- Free Advanced Assessment: one-to-one with the EDSTAQ team, with the student and a parent, to find learning gaps.
+- Each session has teacher voice notes and a short written note in the EDSTAQ app. Full class recordings are not provided.
+- YouTube: https://www.youtube.com/channel/UCanFTiiCZrc-A-vxpbsaC-g
+- Instagram: https://www.instagram.com/edstaq
+- Parents get session reviews, listening reports and progress reports.
+- Phone and WhatsApp: +91 7510 2040 21. Email: edstaq@gmail.com. Mon-Sat, 9 am to 8 pm.
+
+## Pages
+- [Home](https://www.edstaq.com/)
+- [About](https://www.edstaq.com/about-us)
+- [Contact](https://www.edstaq.com/contact-us)
+- [Privacy policy](https://www.edstaq.com/privacy-policy)
+- [Terms of service](https://www.edstaq.com/terms-of-service)

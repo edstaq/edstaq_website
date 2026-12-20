@@ -1,7 +1,7 @@
 export const SITE = {
 	name: "EDSTAQ",
 	siteName: "EDSTAQ - The Learning Network",
-	desc: "Edstaq is Kerala’s leading online tuition platform offering live classes, study materials, and personalized learning for school students. Learn smarter with Edstaq — The Learning Network.",
+	desc: "EDSTAQ offers live 1:1 online tuition for classes 1 to 12, State, CBSE and ICSE, from Kerala. Book a free demo class.",
 	url: "https://www.edstaq.com/",
 	twitter: "@edstaq",
 };

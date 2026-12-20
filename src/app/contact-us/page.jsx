@@ -1,55 +1,33 @@
-import ContactusForam from "@/components/foams/ContactusForam";
-import SectionContainer from "@/components/ui/SectionContainer";
+import ContactForm from "@/components/site/ContactForm";
+import JsonLd from "@/components/site/JsonLd";
+import { PHONE, WHATSAPP } from "@/lib/content";
 import { meta } from "@/utils/metadata";
-import * as motion from "motion/react-client";
 
-export const metadata = meta(
-	"Contact Us",
-	"Register on the Edstaq website or app to book your free one-on-one demo class with expert tutors. Experience interactive online learning before you enroll.",
-	"contact-us"
-);
+export const metadata = meta("Contact Us", "Call or WhatsApp EDSTAQ on +91 7510 2040 21 to book a free demo class. Angadipuram, Perinthalmanna, Kerala.", "contact-us");
 
-function page() {
+export default function Contact() {
 	return (
-		<SectionContainer>
-			<div className="flex items-start gap-5 md:flex-col">
-				<div className="flex-2 lg:flex-1">
-					<motion.p
-						initial={{ opacity: 0 }}
-						transition={{ duration: 0.5 }}
-						animate={{ opacity: 1 }}
-						className="uppercase text-sm text-bl-50 font-[500] tracking-[4px]">
-						A touch
-					</motion.p>
-					<motion.h1
-						initial={{ opacity: 0, y: 50 }}
-						transition={{ duration: 0.6 }}
-						animate={{ opacity: 1, y: 0 }}
-						className="uppercase text-xxl font-[600] mb-4">
-						contact us
-					</motion.h1>
-					<motion.p
-						initial={{ opacity: 0, y: 50 }}
-						transition={{ duration: 0.6, delay: 0.2 }}
-						animate={{ opacity: 1, y: 0 }}
-						className="text-sm text-gray-500 leading-7">
-						Let’s Build a Smarter Learning Future Together! <br />
-						<br />
-						Have questions about our online tuition, demo classes,
-						or study materials? The Edstaq team is always happy to
-						help students, parents, and educators find the right
-						learning solution. Whether you want to book a free
-						class, join our tutor network, or become part of our
-						sales team — we’re just a message away. <br />
-						<br /> 📍 Angadipuram, Perinthalmanna, Kerala - 679321
-						<br /> 📞 +91 7510 2040 21 <br /> ✉️ edstaq@gmail.com
-						<br /> 🕘 Mon–Sat, 9 am – 8 pm
-					</motion.p>
+		<section className="wrap grid items-start gap-10 py-16 lg:grid-cols-2">
+			<JsonLd data={{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: "https://www.edstaq.com/" }, { "@type": "ListItem", position: 2, name: "Contact us", item: "https://www.edstaq.com/contact-us" }] }} />
+			<div>
+				<p className="kicker">Contact us</p>
+				<h1 className="rise mt-3 text-4xl sm:text-5xl font-extrabold">Talk to the EDSTAQ team</h1>
+				<p className="mt-5 text-lg leading-8">Questions about classes, a demo, or joining as a tutor: send a message or reach us directly.</p>
+				<address className="mt-6 not-italic leading-9">
+					Angadipuram, Perinthalmanna, Kerala 679321<br />
+					<a href="tel:+917510204021" className="font-extrabold text-royal">{PHONE}</a><br />
+					<a href="mailto:edstaq@gmail.com">edstaq@gmail.com</a><br />
+					Mon–Sat, 9 am – 8 pm
+				</address>
+				<a href={WHATSAPP} target="_blank" rel="noreferrer" className="btn mt-6">WhatsApp us</a>
+				<p className="mt-8 font-extrabold">Follow us</p>
+				<div className="mt-3 flex flex-wrap gap-3">
+					{[["Instagram", "https://www.instagram.com/edstaq"], ["Facebook", "https://www.facebook.com/profile.php?id=61577742274256"], ["YouTube", "https://www.youtube.com/channel/UCanFTiiCZrc-A-vxpbsaC-g"]].map(([l, h]) => (
+						<a key={l} href={h} target="_blank" rel="noreferrer" className="rounded-full border-2 border-tint bg-white px-5 py-2 text-sm font-extrabold text-royal">{l}</a>
+					))}
 				</div>
-				<ContactusForam />
 			</div>
-		</SectionContainer>
+			<ContactForm />
+		</section>
 	);
 }
-
-export default page;

@@ -26,7 +26,7 @@ export const navData = [
 		sub: [],
 	},
 	{
-		label: "Diagnose your student",
+		label: "Mini Assessment",
 		path: "https://edstaq-mini-assessment.vercel.app/?utm_source=website&utm_campaign=menu&utm_content=header",
 		sub: [],
 	},

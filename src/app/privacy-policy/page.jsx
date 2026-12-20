@@ -11,7 +11,7 @@ export const metadata = meta(
 function PrivacyPolicy() {
 	return (
 		<SectionContainer>
-			<div className="max-w-3xl mx-auto py-12 space-y-6">
+			<div className="prose-page max-w-3xl mx-auto px-5 py-12 space-y-6">
 				<h1 className="text-3xl font-semibold">Privacy Policy</h1>
 				<p className="text-sm text-gray-500">Last updated: 23 November 2026</p>
 

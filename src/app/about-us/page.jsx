@@ -1,111 +1,32 @@
-import CustomButton from '@/components/ui/CustomButton';
-import SectionContainer from '@/components/ui/SectionContainer';
-import React from 'react'
-import * as motion from 'motion/react-client'
-import { meta } from '@/utils/metadata';
+import Link from "next/link";
+import Reveal from "@/components/site/Reveal";
+import JsonLd from "@/components/site/JsonLd";
+import { meta } from "@/utils/metadata";
 
-export const metadata = meta(
-	"About Us",
-	"Track your child’s focus, subject-wise progress, and learning patterns using Neurostaq’s AI dashboard. Gain real-time insights for better academic support.",
-	"about-us"
-);
-function AboutUs() {
-  return (
-		<SectionContainer>
-			<div className="flex items-start gap-5 lg:flex-col-reverse">
-				<div className="flex-3 lg:flex-1 flex flex-wrap">
-					<motion.div
-						initial={{ opacity: 0, scale: 0 }}
-						transition={{ duration: 0.6 }}
-						animate={{ opacity: 1, scale: 1 }}
-						whileHover={{ scale: 1.1 }}
-						className="bg-green-300 rounded-2xl m-4 w-full min-w-50 flex-1 h-80"></motion.div>
-					<motion.div
-						initial={{ opacity: 0, scale: 0 }}
-						transition={{ duration: 0.6, delay: 0.2 }}
-						animate={{ opacity: 1, scale: 1 }}
-						whileHover={{
-							scale: 1.1,
-							transition: { duration: 0.6, delay: 0 },
-						}}
-						className="bg-pink-300 rounded-2xl m-4 w-full min-w-50 flex-2 h-80"></motion.div>
-					<motion.div
-						initial={{ opacity: 0, scale: 0 }}
-						transition={{ duration: 0.6, delay: 0.4 }}
-						animate={{ opacity: 1, scale: 1 }}
-						whileHover={{
-							scale: 1.1,
-							transition: { duration: 0.6, delay: 0 },
-						}}
-						className="bg-amber-300 rounded-2xl m-4 w-full min-w-50 flex-2 h-80"></motion.div>
-					<motion.div
-						initial={{ opacity: 0, scale: 0 }}
-						transition={{ duration: 0.6, delay: 0.6 }}
-						animate={{ opacity: 1, scale: 1 }}
-						whileHover={{
-							scale: 1.1,
-							transition: { duration: 0.6, delay: 0 },
-						}}
-						className="bg-blue-300 rounded-2xl m-4 w-full min-w-50 flex-1 h-80"></motion.div>
-				</div>
-				<div className="flex-2 lg:flex-1">
-					<motion.p
-						initial={{ opacity: 0 }}
-						transition={{ duration: 0.5 }}
-						animate={{ opacity: 1 }}
-						className="uppercase text-sm text-bl-50 font-[500] tracking-[4px]">
-						a bit
-					</motion.p>
-					<motion.h1
-						initial={{ opacity: 0, y: 50 }}
-						transition={{ duration: 0.6 }}
-						animate={{ opacity: 1, y: 0 }}
-						className="uppercase text-xxl font-[600] mb-4">
-						about us
-					</motion.h1>
-					<motion.p
-						initial={{ opacity: 0, y: 50 }}
-						transition={{ duration: 0.6, delay: 0.2 }}
-						animate={{ opacity: 1, y: 0 }}
-						className="text-sm text-gray-500 leading-7">
-						Empowering Students to Learn Smarter, Faster, and
-						Better Welcome to Edstaq, Kerala’s leading online
-						tuition and learning platform designed to help students
-						excel in academics and achieve long-term success.
-						Founded in 2020, Edstaq stands for Education Students
-						Acquisition — a mission-driven initiative to connect
-						learners with expert tutors, innovative learning tools,
-						and high-quality study materials.
-						<br />
-						<br />
-						At Edstaq, we believe that every student deserves
-						personalized, affordable, and effective learning
-						support. Whether your child follows the Kerala State
-						Syllabus or CBSE, our platform ensures they receive the
-						right guidance through live tuition classes, smart
-						revision tools, and scientifically designed memory
-						techniques.
-						<br />
-						<br />
-						🎯 <b>Our Mission</b> <br /> To empower students at
-						every stage of their educational journey by delivering
-						accessible learning experiences, connecting them with
-						qualified educators, and providing quality academic
-						resources that help them grow confidently — all through
-						a technology-driven ecosystem.
-					</motion.p>
-					<motion.div
-						initial={{ opacity: 0 }}
-						transition={{ duration: 0.6, delay: 0.4 }}
-						animate={{ opacity: 1 }}>
-						<CustomButton className={"mt-12"}>
-							Explore More
-						</CustomButton>
-					</motion.div>
-				</div>
-			</div>
-		</SectionContainer>
-  );
+export const metadata = meta("About Us", "EDSTAQ is a 1:1 online tuition platform for classes 1 to 12, based in Angadipuram, Perinthalmanna, Kerala.", "about-us");
+
+const blocks = [
+	["Our mission", "To empower students at every stage by delivering accessible learning, connecting them with qualified educators, providing quality academic resources and guiding them toward purposeful careers."],
+	["Our vision", "To be a trusted educational ecosystem that supports every student from foundational learning to career success."],
+	["Who we teach", "Classes 1 to 10, Plus 1 and Plus 2. State, CBSE and ICSE. Classes are taught in Malayalam and English."],
+	["How we teach", "One teacher and one student. Recall at the start, recap at the end, and revision reminders on day 1, 4 and 7."],
+];
+
+export default function AboutUs() {
+	return (
+		<>
+			<JsonLd data={{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: "https://www.edstaq.com/" }, { "@type": "ListItem", position: 2, name: "About us", item: "https://www.edstaq.com/about-us" }] }} />
+			<section className="wrap py-16 text-center">
+				<p className="kicker">About EDSTAQ</p>
+				<h1 className="rise mt-3 text-4xl sm:text-6xl font-extrabold">One student at a time</h1>
+				<p className="mx-auto mt-5 max-w-2xl text-lg leading-8">EDSTAQ (Education Students Acquisition), founded in 2020, is a 1:1 online tuition platform based in Angadipuram, Perinthalmanna.</p>
+			</section>
+			<section className="wrap grid gap-6 md:grid-cols-2">
+				{blocks.map(([t, d], i) => (
+					<Reveal key={t} delay={(i % 2) * 120}><article className="card h-full"><h2 className="text-2xl font-extrabold">{t}</h2><p className="mt-3 leading-8">{d}</p></article></Reveal>
+				))}
+			</section>
+			<section className="wrap py-16 text-center"><Link href="/#book" className="btn">Book a free demo class</Link></section>
+		</>
+	);
 }
-
-export default AboutUs

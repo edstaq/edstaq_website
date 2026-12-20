@@ -15,7 +15,7 @@ export const meta = (title, description,url) => {
 			siteName: SITE.siteName,
 			images: [
 				{
-					url: `${SITE.url}/api/og?title=${encodeURIComponent(
+					url: `${SITE.url}api/og?title=${encodeURIComponent(
 						title
 					)}&description=${encodeURIComponent(description)}`,
 					width: 1200,
@@ -32,7 +32,7 @@ export const meta = (title, description,url) => {
 			title: `${title} - ${SITE.name}`,
 			description,
 			images: [
-				`${SITE.url}/api/og?title=${encodeURIComponent(
+				`${SITE.url}api/og?title=${encodeURIComponent(
 					title
 				)}&description=${encodeURIComponent(description)}`,
 			],
