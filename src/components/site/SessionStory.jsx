@@ -86,11 +86,13 @@ export default function SessionStory() {
 	const ref = useRef(null);
 	const [active, setActive] = useState(0);
 	const [hold, setHold] = useState(false);
+	const [done, setDone] = useState(0); // how far through the section, 0 to 1
 	useEffect(() => {
 		const scroll = () => {
 			const box = ref.current.getBoundingClientRect();
 			setHold(box.top > 8 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 			const done = Math.min(Math.max(-box.top / (box.height - window.innerHeight), 0), 1);
+			setDone(done);
 			setActive(Math.min(Math.floor(done * steps.length), steps.length - 1));
 		};
 		scroll();
@@ -105,6 +107,13 @@ export default function SessionStory() {
 	return (
 		<div ref={ref} className="story h-[320vh]">
 			<div className="sticky top-0 flex h-svh items-center pt-16">
+				{/* Shows that scrolling moves the class along, and how much is left */}
+				<div aria-hidden className="absolute -right-3 top-1/2 flex h-[55svh] -translate-y-1/2 flex-col items-center gap-2 xl:-right-6">
+					<div className="relative w-1.5 flex-1 overflow-hidden rounded-full bg-royal/15">
+						<span className="progress absolute inset-x-0 top-0 rounded-full bg-royal" style={{ height: `${done * 100}%` }} />
+					</div>
+					<span className={`text-sm font-extrabold text-royal ${done < 1 ? "animate-bounce" : "opacity-0"}`}>↓</span>
+				</div>
 				<div className="pin flex w-full flex-col gap-4">
 					<div className="how-head text-center">
 						<p className="kicker">How it works</p>

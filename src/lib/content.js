@@ -24,6 +24,5 @@ export const faqs = [
 // { type: "audio" | "video", src: "/testimonials/name.mp3", poster: "/testimonials/name.jpg", name: "", about: "" }
 export const testimonials = [
 	// Parents' own voices (noise cleaned only). Confirm each parent agrees to the website before going live.
-	{ type: "audio", src: "/testimonials/rayyan-mother.mp3", name: "Rayyan's mother", about: "Class 3. On her son's reading, in Malayalam." },
 	{ type: "audio", src: "/testimonials/adwait-mother.mp3", name: "Adwait's mother", about: "On her son's Hindi grammar classes, in Malayalam." },
 ];
